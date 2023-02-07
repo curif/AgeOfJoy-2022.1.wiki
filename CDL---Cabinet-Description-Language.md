@@ -29,10 +29,10 @@ YAML is composed by `keys` and `values` in the form:
 ```
 key: value
 ```
+The keys can only contain non-capital letters and no special characters.
+Dependency are indicated using tabs. 
 
-Dependency are indicated by tabs. 
-
-Values can be anything, included lists of documents (each element of the lists starts with a `-`)
+Values can be anything, included lists of documents (each element of a list starts with a `-`)
 
 ## description.yaml elements
 
@@ -50,15 +50,15 @@ statefile: state.nv
 
 material: black
 ```
-* `name`: name of the cabinet, usually the same name of the ROM. if the ROM is `dkong.zip`, then the cabinet asset file name is `dkong.zip` too and the name of the cabinet is `dkong`. Please don't confuse files, that happens because usually cabinet assets and ROMs have the same file name, but it's easy to know witch cabinet asset is made for each ROM using this way, just store those files in different folders. 
+* `name`: name of the cabinet, usually the same name of the ROM. if the ROM is `dkong.zip`, then the cabinet asset file name is `dkong.zip` too and the name of the cabinet is `dkong`. Please don't confuse files, that usually happens because cabinet assets and ROMs have the same file name, but, by using this way, it's easy to know witch cabinet asset is made for each ROM, just store those files in different folders. 
 > Remember: We are unable to distribute ROMs; you must be the owner of the ROM in order to use it.
 * `year`: game distribution year (*)
 * ROM: file name of the rom file.
-* `timetoload`: Time to load is the time that the engine wait after load the game. It instruct MAME to load the game, wait N timetoload secs, and instruct to insert coin. There isn't any way to know when MAME finished the boot phase, then the only way is to wait. Obviously not all games take the same, and for that we need to configure `timetoload`. To obtain a `timetoload` just counts the seconds that the boot phase take.
-* md5sum: MD5 can be used as a [checksum](https://en.wikipedia.org/wiki/Checksum) to verify [data integrity](https://en.wikipedia.org/wiki/Data_integrity) against unintentional corruption ([Wikipedia](https://en.wikipedia.org/wiki/MD5)) We register [in this database](https://curif.notion.site/AGE-of-Joy-Rom-compatibility-Database-a3793cebeb5c4a7f9b1cd2c3306d2ee1) the MD5 of each ROM that we knows works well in AGE of Joy. To verify if your ROM is the same that the one we tested, go to [this page](https://curif.github.io/AgeOfJoy-ROMCRC/index.html) and get the MD5 of your ROM, compare it with the registered.
-* `enablesavestate`: Enable if AGE of Joy will save the state after the `timetoload` period. Each game has its own boot process, which is the same process that is initiated when the arcade gallery owner turns on the cabinet. To bypass this process, AGE of Joy saves the state of the game after the `timetoload` period. Next time that the game run will start at that point, without the load phase and ready to accept the first coin. This key is optional, defaults to false. (**)
+* `timetoload`: (optional) Time to load is the time that the engine wait after load the game. It tells MAME to load the game, wait N timetoload seconds, and then tells it to insert a coin. There isn't any way to know when MAME finished the boot phase, then the only way is to wait. Obviously not all games take the same, and because of that we need to configure `timetoload`. To obtain a `timetoload` just counts the seconds that the boot phase take.
+* md5sum: MD5 can be used as a [checksum](https://en.wikipedia.org/wiki/Checksum) to verify [data integrity](https://en.wikipedia.org/wiki/Data_integrity) against unintentional corruption ([Wikipedia](https://en.wikipedia.org/wiki/MD5)). We registered [in this database](https://curif.notion.site/AGE-of-Joy-Rom-compatibility-Database-a3793cebeb5c4a7f9b1cd2c3306d2ee1) the MD5 of each ROM that we knows works well in AGE of Joy. To verify if your ROM is the same that the one we tested, go to [this page](https://curif.github.io/AgeOfJoy-ROMCRC/index.html) and get the MD5 of your ROM, compare it with the registered, must be the same.
+* `enablesavestate`: Enable if AGE of Joy will save the state after the `timetoload` period. Each game has its own boot process, which is the same process that is initiated when the arcade gallery owner turns on the cabinet. To bypass this process, AGE of Joy saves the state of the game after the `timetoload` period. Next time that the game runs will start at that point, jumping the load phase and ready to accept the first coin. This key is optional, defaults to false. (**)
 * `statefile`: file name of the state file. This key is optional, defaults to `state.nv`. (**)
-* `material`: a material to use for all parts of the cabinet. materials are explained below.
+* `material`: (optional) a material to use for all parts of the cabinet. materials are explained below.
 
 ### Cabinet models
 
@@ -91,30 +91,139 @@ video:
 * `invertx`: flip the video by the x axis (optional).
 * `inverty`: flip the video by the y axis (optional).
 
-## configuring cabinet parts
+## Configuring cabinet parts
 tips:
-* A part is a component of the model.
-* Each part of the cabinet can be configured using the CDL.
+* A part is a component of the model, like the left wall, the bezel or the marquee.
+* Each part of the cabinet can be configured.
 * Not all cabinet models use the same parts.
 
-### parts
+### Parts
 ```
 parts:
   - name: left
+    type: default
     art: 
       file: left.png
       invertx: true
       inverty: true
 ```
 * `parts`: optional. A list of documents describing the parts of the model. If is missing, the engine will configure all the parts using the `material` key in the root of the document. Each `part` document describes the way the part is skinned: can be a `material`, a `color` or an `art`.
-* `name`: name of the part to be configured. Each part that is not described in the list is configured according the `material` key (root).
-### color parts
-### material parts
+* `name`: name of the part to be configured. Each part that is not described in the list is configured according the `material` key (root). Each part registered in 'description.yaml' must have a component in the cabinet model.
+* type: can be `bezel`, `marquee` or `default`. Optional key, defaults to `default` if missing.
 
-### ART parts
-Art document describe the way the part is skinned, can be a material, a color or an art.
+Type parts:
+* default: For a common component, like the left wood.
+* bezel: to apply to a component that will show an image with transparency. Usually for a bezel.
+* marquee: to show images with background lights. Typically for the marquee, but some cabinets (such as xevious or tron) have more than one.
+
+### Coloring parts
+The [RGB color](https://en.wikipedia.org/wiki/RGB_color_model) to apply to the cabinet component.
+Example:
+```
+    color:
+      r: 238
+      g: 232
+      b: 176
+      intensity: 1
+```
+* color: the color document
+* r: red color component (integer 0-255)
+* g: green color component (integer 0-255)
+* b: blue color component (integer 0-255)
+* intensity: intensity multiplier, integer, can be negative to obtain darker variants of the color.
+
+### Apply a material to parts
+A material is a pre-configured color, may be skinned (with textures) or not. They are included in the game.
+Example:
+```
+  - name: bordercrt
+    material: plastic
+```
+* `material`: the name of one included material in the game.
+options:
+* black
+* base
+* lightwood
+* darkwood
+* plastic
+
+### "Art" parts
+The Art document describes how the part is textured. The cabinet developer must provide images based on the requirements of each part.
+Example:
+```
+    art: 
+      file: left.png
+      inverty: true
+      invertx: true
+```
+* `art`: the art document.
+* `file`: file name of the image used as a texture for the part. The file must be included in the cabinet asset.
+* `invertx`: flip the image by the x axis (optional).
+* `inverty`: flip the image by the y axis (optional).
+
+## Configuring the monitor (CRT)
+A cathode-ray tube (CRT) is a [vacuum tube](https://en.wikipedia.org/wiki/Vacuum_tube) containing one or more [electron guns](https://en.wikipedia.org/wiki/Electron_gun), which emit [electron](https://en.wikipedia.org/wiki/Electron) beams that are manipulated to display images on a [phosphorescent](https://en.wikipedia.org/wiki/Phosphorescence) screen ([Wikipedia](https://en.wikipedia.org/wiki/Cathode-ray_tube))
+In short: is the screen.
+The most used screen for cabinets was the 19i. AGE of Joy comes with that model included in the game, other models could be included in the future.
+The crt document comes in two parts: the root for a tube element configuration (orientation, geometry, etc) and the screen to configure how the game and video looks when play.
+```
+crt:
+  type: 19i
+  orientation: horizontal
+  screen:
+    damage: low
+    inverty: true
+    invertx: true
+  geometry:
+    rotation: 
+      x: -90
+```
+* `crt`: the crt model document (optional)
+* `type`: 19i (optional) (***) 
+* `orientation`: horizontal or vertical.
+* `screen`: screen description sub-document.
+* `geometry`: geometry description sub-document.
+
+### Screen sub-document
+```
+  screen:
+    damage: low
+    inverty: true
+    invertx: true
+```
+* `screen`: optional document.
+* `damage`: the CRTs in the arcade gallery works for long periods of time, some of them 24/7. That CRTs starts to fail and it's not uncommon to see the defects during the game play. In terms of AGE of Joy screens we call this concept `damage`. Actually (v0.2.0) the only option is `low`, but others are in development: `none`, `medium`, `high`. (***)
+* `invertx`: flip the game image by the x axis (optional).
+* `inverty`: flip the game image by the y axis (optional).
+
+### CRT geometry
+If necessary, adjust the size and rotation of the CRT.
+```
+  geometry:
+    rotation: 
+      x: -90
+      y: 0
+      z: 0
+    scalepercentage: 100
+```
+* `geometry`: optional geometry CRT sub-document.
+* `rotation`: to configure the rotation optional sub-document. Its possible to configure a rotation for each axis. The value is in degrees, the example rotates the screen -90 degrees in `x` axis. Optional, all axis optional too, defaults to 0.
+* `scalepercentage`: increase or decrease the size of the element by a percentage. Optional, default to 100%. Integer, can be negative.
+
+## Coin slot configuration
+The place where to drop coins to start games.
+The coin slot position is configured in the model.
+```
+coinslot: coin-slot-double
+coinslotgeometry:
+  rotation:
+    x: -90
+```
+* `coinslot`: coin slot model to apply: `coin-slot-double` or `coin-slot-small`
+* `coinslotgeometry`: the same `geometry` sub-document than in CRT.
 
 ## References
 (*) only for information, don't affect the game.
 (**) ignored in v0.2.0.
+(***) only option.
  
