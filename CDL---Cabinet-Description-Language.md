@@ -64,7 +64,12 @@ material: black
 * `rom`: file name of the rom file.
 * `timetoload`: (optional) Time to load is the time that the engine wait after load the game. It tells MAME to load the game, wait N timetoload seconds, and then tells it to insert a coin. There isn't any way to know when MAME finished the boot phase, then the only way is to wait. Obviously not all games take the same, and because of that we need to configure `timetoload`. To obtain a `timetoload` just counts the seconds that the boot phase take.
 * `md5sum`: MD5 can be used as a [checksum](https://en.wikipedia.org/wiki/Checksum) to verify [data integrity](https://en.wikipedia.org/wiki/Data_integrity) against unintentional corruption ([Wikipedia](https://en.wikipedia.org/wiki/MD5)). We registered [in this database](https://curif.notion.site/AGE-of-Joy-Rom-compatibility-Database-a3793cebeb5c4a7f9b1cd2c3306d2ee1) the MD5 of each ROM that we knows works well in AGE of Joy. To verify if your ROM is the same that the one we tested, go to [this page](https://curif.github.io/AgeOfJoy-ROMCRC/index.html) and get the MD5 of your ROM, compare it with the registered, must be the same.
-* `enablesavestate`: Enable if AGE of Joy will save the state after the `timetoload` period. Each game has its own boot process, which is the same process that is initiated when the arcade gallery owner turns on the cabinet. To bypass this process, AGE of Joy saves the state of the game after the `timetoload` period. Next time that the game runs will start at that point, jumping the load phase and ready to accept the first coin. This key is optional, defaults to false. (**)
+* `enablesavestate`: Enable it (true) if AGE of Joy should save the state after the `timetoload` period. This key is optional, defaults to false. (**)
+
+Each game has its own boot process, which is initiated when the arcade gallery owner powers on the cabinet. Bypassing the boot process is a desirable feature that allows the player to skip the boot process every time he or she wants to play.
+
+To bypass this process, AGE of Joy saves the state of the game after the `timetoload` period. Next time that the game runs the game will start at that point, jumping the boot load phase to the point where the game is ready to accept the first coin. 
+
 * `statefile`: file name of the state file. This key is optional, defaults to `state.nv`. (**)
 * `material`: (optional) a material to use for all parts of the cabinet. materials are explained below.
 
@@ -191,6 +196,8 @@ crt:
     damage: low
     inverty: true
     invertx: true
+    gamma: 0.5
+    brightness: 1.0
   geometry:
     rotation: 
       x: -90
@@ -200,6 +207,8 @@ crt:
 * `orientation`: horizontal or vertical.
 * `screen`: screen description sub-document.
 * `geometry`: geometry description sub-document.
+* gamma: adjust game color gamma palette. Accepted values are "0.2","0.3","0.4","0.5","0.6","0.7","0.8","0.9","1.0","1.1","1.2","1.3","1.4","1.5","1.6","1.7","1.8","1.9","2.0". Optional, defaults to 0.5
+* brightness: adjust game bright, accepted values:  "0.2","0.3","0.4","0.5","0.6","0.7","0.8","0.9","1.0","1.1","1.2","1.3","1.4","1.5","1.6","1.7","1.8","1.9","2.0". Optional, defaults to 1.0.
 
 ### Screen sub-document
 ```
