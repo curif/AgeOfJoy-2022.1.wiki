@@ -30,11 +30,19 @@ YAML is composed by `keys` and `values` in the form:
 key: value
 ```
 The keys can only contain non-capital letters and no special characters.
+
 Dependency are indicated using tabs. 
 
-Values can be anything, a **document** (a group of key/values) and **lists of documents** (each element of a list starts with a `-`)
+Values can be anything:
+* integers
+* floats (dot decimal delimited): 3.1416
+* strings
+* booleans: `true` or `false`.
+* a *document* (a group of key/values) 
+* a *list of values* (each element of a list starts with a `-`)
 
 ## description.yaml elements
+A yaml document usually starts with `---`
 
 ```
 ---
@@ -53,9 +61,9 @@ material: black
 * `name`: name of the cabinet, usually the same name of the ROM. if the ROM is `dkong.zip`, then the cabinet asset file name is `dkong.zip` too and the name of the cabinet is `dkong`. Please don't confuse files, that usually happens because cabinet assets and ROMs have the same file name, but, by using this way, it's easy to know witch cabinet asset is made for each ROM, just store those files in different folders. 
 > Remember: We are unable to distribute ROMs; you must be the owner of the ROM in order to use it.
 * `year`: game distribution year (*)
-* ROM: file name of the rom file.
+* `rom`: file name of the rom file.
 * `timetoload`: (optional) Time to load is the time that the engine wait after load the game. It tells MAME to load the game, wait N timetoload seconds, and then tells it to insert a coin. There isn't any way to know when MAME finished the boot phase, then the only way is to wait. Obviously not all games take the same, and because of that we need to configure `timetoload`. To obtain a `timetoload` just counts the seconds that the boot phase take.
-* md5sum: MD5 can be used as a [checksum](https://en.wikipedia.org/wiki/Checksum) to verify [data integrity](https://en.wikipedia.org/wiki/Data_integrity) against unintentional corruption ([Wikipedia](https://en.wikipedia.org/wiki/MD5)). We registered [in this database](https://curif.notion.site/AGE-of-Joy-Rom-compatibility-Database-a3793cebeb5c4a7f9b1cd2c3306d2ee1) the MD5 of each ROM that we knows works well in AGE of Joy. To verify if your ROM is the same that the one we tested, go to [this page](https://curif.github.io/AgeOfJoy-ROMCRC/index.html) and get the MD5 of your ROM, compare it with the registered, must be the same.
+* `md5sum`: MD5 can be used as a [checksum](https://en.wikipedia.org/wiki/Checksum) to verify [data integrity](https://en.wikipedia.org/wiki/Data_integrity) against unintentional corruption ([Wikipedia](https://en.wikipedia.org/wiki/MD5)). We registered [in this database](https://curif.notion.site/AGE-of-Joy-Rom-compatibility-Database-a3793cebeb5c4a7f9b1cd2c3306d2ee1) the MD5 of each ROM that we knows works well in AGE of Joy. To verify if your ROM is the same that the one we tested, go to [this page](https://curif.github.io/AgeOfJoy-ROMCRC/index.html) and get the MD5 of your ROM, compare it with the registered, must be the same.
 * `enablesavestate`: Enable if AGE of Joy will save the state after the `timetoload` period. Each game has its own boot process, which is the same process that is initiated when the arcade gallery owner turns on the cabinet. To bypass this process, AGE of Joy saves the state of the game after the `timetoload` period. Next time that the game runs will start at that point, jumping the load phase and ready to accept the first coin. This key is optional, defaults to false. (**)
 * `statefile`: file name of the state file. This key is optional, defaults to `state.nv`. (**)
 * `material`: (optional) a material to use for all parts of the cabinet. materials are explained below.
@@ -65,7 +73,8 @@ material: black
 ```
 style: xevious
 ```
-* `style`: is the name of the *Cabinet Model*. The most common cabinets are bundled in the game and can be reused. Members of the AGE of Joy community frequently reuse some cabinet model to create a new cabinet.
+* `style`: is the name of the *Cabinet Model*. The most common cabinets are bundled in the game and can be reused. Members of the AGE of Joy community frequently reuse cabinet models to create a new one.
+
 ```
 model:
   file: NeoGeo.glb
@@ -73,13 +82,13 @@ model:
 ```
 
 * `model`: a document to describe the cabinet model to use when the model is bundled in a cabinet asset (not inside the game). The model key and the style key are mutually exclusive and cannot exists in the same `description.yaml` file at the same time. 
-* `file`: file key is part of the model document. Is the file name of the model. These models files are in `glb` (gLTF) binary format. The cabinet asset must contain the file unless a `style` key exists.
-* `style`: part of the model document, refers to a previous loaded cabinet asset model. In the example, the `mslug.zip` file cabinet asset must contain a `NeoGeo.glb` model. This key is optional, defaults to the actual model.
+* `file`: Is the file name of the model. These models files are in `glb` (gLTF) binary format. The cabinet asset must contain the file unless a `style` key exists.
+* `style`: part of the model document, refers to a previous uploaded cabinet asset model. In the example, the `mslug.zip` file cabinet asset must contain a `NeoGeo.glb` model. This key is optional, defaults to the actual model.
 
 ## Introduction videos
 
-Every game runs it's own introduction when nobody is playing, showing the game play or instructions. Because of the limited power of some devices, not all games can run at the same time to display these screens. To solve this problem and to obtain the more accurate experience possible an introduction video is playing when the player is not in game mode (playing the game). Those videos are obtained usually using RetroArch (by running the game and recording the introduction part), the result is a `MKV` file that can be included in the cabinet asset.
- 
+Every game runs it's own introduction when nobody is playing, showing the game play or instructions. Because of the limited power of some devices, not all games can be emulated at the same time to display these screens. To solve this problem and to obtain the more accurate experience possible an introduction video is playing when the player is not in game mode (playing the game). These videos are typically obtained using RetroArch (by running the game and recording the introduction part), the result is a `.mkv` file that can be included in the cabinet asset.
+
 ```
 video: 
   file: video12.mkv
@@ -92,7 +101,9 @@ video:
 * `inverty`: flip the video by the y axis (optional).
 
 ## Configuring cabinet parts
+
 tips:
+
 * A part is a component of the model, like the left wall, the bezel or the marquee.
 * Each part of the cabinet can be configured.
 * Not all cabinet models use the same parts.
@@ -112,6 +123,7 @@ parts:
 * type: can be `bezel`, `marquee` or `default`. Optional key, defaults to `default` if missing.
 
 Type parts:
+
 * default: For a common component, like the left wood.
 * bezel: to apply to a component that will show an image with transparency. Usually for a bezel.
 * marquee: to show images with background lights. Typically for the marquee, but some cabinets (such as xevious or tron) have more than one.
@@ -148,6 +160,7 @@ options:
 * plastic
 
 ### "Art" parts
+
 The Art document describes how the part is textured. The cabinet developer must provide images based on the requirements of each part.
 Example:
 ```
@@ -227,7 +240,7 @@ coinslotgeometry:
 * `coinslotgeometry`: the same `geometry` sub-document than in CRT.
 
 ## References
-(*) only for information, don't affect the game.
-(**) ignored in v0.2.0.
-(***) only option.
+`(*) only for information, don't affect the game.`
+`(**) ignored in v0.2.0.`
+`(***) the only available option.`
  
