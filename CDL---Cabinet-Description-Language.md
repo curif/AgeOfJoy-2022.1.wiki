@@ -2,7 +2,7 @@
 
 The term CDL refers to the characteristics of a cabinet for a specific game.
 
-## Cabinets have two parts:
+## Cabinets contains two main components:
 
 * **Cabinet Model**: Consider a piece of wood furniture that is unpainted and has the shape and components of an arcade cabinet.
 * **Cabinet assets**: is a zip file that contains the side art stickers, bezels, marquees, and so on, as well as a description file that describes how to paint, how to place the stickers, marquee color light, tv (crt) position, the video to play on the screen when nobody is playing, etc.
@@ -32,7 +32,7 @@ key: value
 The keys can only contain non-capital letters and no special characters.
 Dependency are indicated using tabs. 
 
-Values can be anything, included lists of documents (each element of a list starts with a `-`)
+Values can be anything, a **document** (a group of key/values) and **lists of documents** (each element of a list starts with a `-`)
 
 ## description.yaml elements
 
@@ -163,9 +163,13 @@ Example:
 
 ## Configuring the monitor (CRT)
 A cathode-ray tube (CRT) is a [vacuum tube](https://en.wikipedia.org/wiki/Vacuum_tube) containing one or more [electron guns](https://en.wikipedia.org/wiki/Electron_gun), which emit [electron](https://en.wikipedia.org/wiki/Electron) beams that are manipulated to display images on a [phosphorescent](https://en.wikipedia.org/wiki/Phosphorescence) screen ([Wikipedia](https://en.wikipedia.org/wiki/Cathode-ray_tube))
+
 In short: is the screen.
+
 The most used screen for cabinets was the 19i. AGE of Joy comes with that model included in the game, other models could be included in the future.
-The crt document comes in two parts: the root for a tube element configuration (orientation, geometry, etc) and the screen to configure how the game and video looks when play.
+
+The crt document comes in two parts: the root for a tube element configuration (orientation, geometry, etc) and the screen to configure how 
+the game and video looks when play.
 ```
 crt:
   type: 19i
