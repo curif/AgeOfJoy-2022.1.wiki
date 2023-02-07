@@ -41,6 +41,8 @@ Values can be anything:
 * a *document* (a group of key/values) 
 * a *list of values* (each element of a list starts with a `-`)
 
+A detailed tutorial: [YAML Tutorial: Everything You Need to Get Started in Minutes](https://www.cloudbees.com/blog/yaml-tutorial-everything-you-need-get-started).
+
 ## description.yaml elements
 A yaml document usually starts with `---`
 
