@@ -70,7 +70,7 @@ material: black
 
 Each game has its own boot process, which is initiated when the arcade gallery owner powers on the cabinet. Bypassing the boot process is a desirable feature that allows the player to skip the boot process every time he or she wants to play.
 
-To bypass this process, AGE of Joy saves the state of the game after the `timetoload` period. Next time that the game runs the game will start at that point, jumping the boot load phase to the point where the game is ready to accept the first coin. 
+To avoid this process, AGE of Joy saves the game's state (memory, CPU states, etc.) after the 'timetoload' period of time has passed. Next time that the game runs the game will re-start at that point, jumping the boot load phase to the point where the game is ready to accept the first coin. It's similar to how a computer goes and back from hibernation.
 
 * `statefile`: file name of the state file. This key is optional, defaults to `state.nv`. (**)
 * `material`: (optional) a material to use for all parts of the cabinet. materials are explained below.
