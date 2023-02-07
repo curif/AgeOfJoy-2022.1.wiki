@@ -78,7 +78,7 @@ model:
 
 ## Introduction videos
 
-Every game runs it's own introduction when nobody is playing, showing the game play or instructions. Because of the limited power of some devices, not all games can run at the same time to display these screens. To solve this problem and to obtain the more accurate experience possible a instruduction video is playing when the player is not in game mode (playing the game). Those videos are obtaines usually using RetroArch (by running the game and recording the introduction part), the result is a MKV file that can be included in the cabinet asset.
+Every game runs it's own introduction when nobody is playing, showing the game play or instructions. Because of the limited power of some devices, not all games can run at the same time to display these screens. To solve this problem and to obtain the more accurate experience possible an introduction video is playing when the player is not in game mode (playing the game). Those videos are obtained usually using RetroArch (by running the game and recording the introduction part), the result is a `MKV` file that can be included in the cabinet asset.
  
 ```
 video: 
@@ -91,6 +91,28 @@ video:
 * `invertx`: flip the video by the x axis (optional).
 * `inverty`: flip the video by the y axis (optional).
 
+## configuring cabinet parts
+tips:
+* A part is a component of the model.
+* Each part of the cabinet can be configured using the CDL.
+* Not all cabinet models use the same parts.
+
+### parts
+```
+parts:
+  - name: left
+    art: 
+      file: left.png
+      invertx: true
+      inverty: true
+```
+* `parts`: optional. A list of documents describing the parts of the model. If is missing, the engine will configure all the parts using the `material` key in the root of the document. Each `part` document describes the way the part is skinned: can be a `material`, a `color` or an `art`.
+* `name`: name of the part to be configured. Each part that is not described in the list is configured according the `material` key (root).
+### color parts
+### material parts
+
+### ART parts
+Art document describe the way the part is skinned, can be a material, a color or an art.
 
 ## References
 (*) only for information, don't affect the game.
