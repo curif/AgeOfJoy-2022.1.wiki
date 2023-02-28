@@ -181,6 +181,30 @@ Example:
 * `invertx`: flip the image by the x axis (optional).
 * `inverty`: flip the image by the y axis (optional).
 
+### Marquee
+There are exclusive keys for marquees:
+Example:
+```
+  - name: marquee
+    type: marquee
+    art: 
+      file: left.png
+      inverty: true
+      invertx: true
+    marquee:
+      illumination-type: two-lamps
+    color:
+      r: 238
+      g: 232
+      b: 176
+      intensity: -2
+```
+The Marquee in CDL is made up of not only the glass where the `art` image is stuck, but also the illumination system inside the cabinet. The illumination is composed by one or two lamps or tubes, and it's possible to avoid the illumination too.
+
+You should use the `color` configuration to change the color of the lamps inside the marquee. Prefer a color that is close to yellow because incandescent lamps in the 1980s produce a warm color in that tone. Instead, choose a white color for fluorescent tubes.
+
+`illumination-type` options: `none`, `one-lamp`, `two-lamps`, `one-tube` and `two-tubes`. Any other value fallbacks to the default: `one-lamp`. 
+
 ## Configuring the monitor (CRT)
 A cathode-ray tube (CRT) is a [vacuum tube](https://en.wikipedia.org/wiki/Vacuum_tube) containing one or more [electron guns](https://en.wikipedia.org/wiki/Electron_gun), which emit [electron](https://en.wikipedia.org/wiki/Electron) beams that are manipulated to display images on a [phosphorescent](https://en.wikipedia.org/wiki/Phosphorescence) screen ([Wikipedia](https://en.wikipedia.org/wiki/Cathode-ray_tube))
 
