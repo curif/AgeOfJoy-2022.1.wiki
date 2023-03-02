@@ -1,6 +1,6 @@
 ## Image requirements
 
-Maintaining game performance in a scene where the user can upload any type of texture is a challenge. One method is to require certain conditions for the images, which complicates things for the user. We want any user, who as some technical knowledge, to be able to create their own cabinets. Establishing technical requirements for images is not the way to go.
+It is difficult to maintain game performance in a scene where the user can upload any type of image. One method is to require certain conditions for the images, which complicates things for the user. We want any user, who as some technical knowledge, to be able to create their own cabinets. Establishing technical requirements for images is not the way to go.
 
 ## Objectives
 
