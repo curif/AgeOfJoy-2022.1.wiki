@@ -9,7 +9,7 @@ The term CDL refers to the characteristics of a cabinet for a specific game.
 
 The **models** of the cabinets, such as Galaga and Xevious, are included in the game, developed by an graphic artist, in a way that its design allows you to *re-skin* them. New versions of the game should include new models.
 
-> Starting at version 0.2.0 models can be included in the cabinet asset too.
+> Starting at version 0.2 models can be included in the cabinet asset too.
 
 Without any special knowledge, it is possible to reuse a cabinet model, personalize it, zip the files, and copy it to the headset. Because all cabinets are made in this manner, the game does not include any cabinets assets bundled on it; however, you can create your own or download them starting with a base design. In fact, you can use a "galaga" design and change the side art, bezel, marquee, and so on. And then make a new one.
 
@@ -62,12 +62,12 @@ material: black
 ```
 * `name`: name of the cabinet, usually the same name of the ROM. if the ROM is `dkong.zip`, then the cabinet asset file name is `dkong.zip` too and the name of the cabinet is `dkong`. Please don't confuse files, that usually happens because cabinet assets and ROMs have the same file name, but, by using this way, it's easy to know witch cabinet asset is made for each ROM, just store those files in different folders. 
 > Remember: We are unable to distribute ROMs; you must be the owner of the ROM in order to use it.
-* `year`: game distribution year (*)
+* `year`: game distribution year[^1]
 * `rom`: file name of the rom file.
 * `timetoload`: (optional) Time to load is the time that the engine wait after load the game. It tells MAME to load the game, wait N timetoload seconds, and then tells it to insert a coin. There isn't any way to know when MAME finished the boot phase, then the only way is to wait. Obviously not all games take the same, and because of that we need to configure `timetoload`. To obtain a `timetoload` just counts the seconds that the boot phase take.
 * `md5sum`: MD5 can be used as a [checksum](https://en.wikipedia.org/wiki/Checksum) to verify [data integrity](https://en.wikipedia.org/wiki/Data_integrity) against unintentional corruption ([Wikipedia](https://en.wikipedia.org/wiki/MD5)). We registered [in this database](https://curif.notion.site/AGE-of-Joy-Rom-compatibility-Database-a3793cebeb5c4a7f9b1cd2c3306d2ee1) the MD5 of each ROM that we knows works well in AGE of Joy. To verify if your ROM is the same that the one we tested, go to [this page](https://curif.github.io/AgeOfJoy-ROMCRC/index.html) and get the MD5 of your ROM, compare it with the registered, must be the same.
-* `enablesavestate`: Enable it (true) if AGE of Joy should save the state after the `timetoload` period. This key is optional, defaults to false. (**)
-* `statefile`: file name of the state file. This key is optional, defaults to `state.nv`. (**)
+* `enablesavestate`: Enable it (true) if AGE of Joy should save the state after the `timetoload` period. This key is optional, defaults to false. [^2]
+* `statefile`: file name of the state file. This key is optional, defaults to `state.nv`. [^2]
 * `material`: (optional) a material to use for all parts of the cabinet. materials are explained below.
 
 ### The `enablesavestate` key
@@ -229,7 +229,7 @@ crt:
       x: -90
 ```
 * `crt`: the crt model document (optional)
-* `type`: 19i (optional) (***) 
+* `type`: 19i (optional) [^3]
 * `orientation`: horizontal or vertical.
 * `screen`: screen description sub-document.
 * `geometry`: geometry description sub-document.
@@ -239,14 +239,54 @@ crt:
 ### Screen sub-document
 ```
   screen:
+    shader: damage
     damage: low
     inverty: true
     invertx: true
 ```
 * `screen`: optional document.
-* `damage`: the CRTs in the arcade gallery works for long periods of time, some of them 24/7. That CRTs starts to fail and it's not uncommon to see the defects during the game play. In terms of AGE of Joy screens we call this concept `damage`. Actually (v0.2.0) the only option is `low`, but others are in development: `none`, `medium`, `high`. (***)
+* `damage`: those old CRTs in the arcade galleries works for long periods of time, some of them 24/7. They usually fail and it's not uncommon to see the defects during the game play. games uses _shaders_ to simulate effects like the CRT damage. 
+
 * `invertx`: flip the game image by the x axis (optional).
 * `inverty`: flip the game image by the y axis (optional).
+
+#### Damage shader
+```
+  screen:
+    shader: damage
+    damage: low
+```
+This shader simulate a faulty TV. The grade of damage is regulated with the damage key and can be:
+
+* `low`: some noise in the screen, it is the default (you can avoid the key)
+* `medium`: noise and scanlines
+* `high`: noise, scanlines and color slide. The game is hard to play with a screen with high damage.
+
+The damage shader is the default.
+
+In the v0.2 the only option is `low`.
+In the v0.3 you can use `medium` and `high` too.
+
+#### Clean shader
+It's available starting in the 0.3 version.
+
+The clean shader interferes with the screen less than the damage shader. Use this one if you want to use a TV like if the TV is brand new. 
+
+If you want, you can add some damage to the clean shader too.
+
+```
+  screen:
+    shader: clean
+    damage: none
+```
+The grade of damage is regulated with the `damage` key and can be:
+
+* `none`: without any interference, it is the default (you can avoid the key)
+* `low`: some scanlines
+* `medium`: more scanlines than low
+* `high`: more scanlines than medium and some bright in the center and obscurity in the borders.
+
+This shader is recommended for Vector Games.
 
 ### CRT geometry
 If necessary, adjust the size and rotation of the CRT.
@@ -275,7 +315,8 @@ coinslotgeometry:
 * `coinslotgeometry`: the same `geometry` sub-document than in CRT.
 
 ## References
-`(*) only for information, don't affect the game.`
-`(**) ignored in v0.2.0.`
-`(***) the only available option.`
+
+[^1]: only for information, don't affect the game.
+[^2]: ignored in v0.2
+[^3]: the only available option.
  
