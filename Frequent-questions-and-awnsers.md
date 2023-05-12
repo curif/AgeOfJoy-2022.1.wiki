@@ -68,7 +68,7 @@ Press the grip button in your left control for some seconds.
 ## Can I insert a coin when I'm playing?
 Yes you can do it.
 ## Can I change the buttons distribution and actions?
-Yes you can, but you have to know that this is a MAME function, not is something related with AGE. To control the MAME emulation press the trigger and the joystick at same time in your right control, a menu appears inside the game.
+Yes you can, but you have to know that this is a MAME function, not is something related with AGE. To control the MAME emulation press the trigger and the joystick at same time in your right control when you are in game mode, a menu appears inside the game.
 ## I want to play sitted, can I?
 Yes, you need to configure the Quest Accessibility Options. By doing so, you will see the world of virtual reality as if you were standing upright.
 
