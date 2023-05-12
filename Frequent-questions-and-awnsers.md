@@ -10,7 +10,7 @@ You can make a donation to the developer, but it is not strictly necessary. Down
 ## How to install AGE? 
 * Download from this [itchio page](https://curifab.itch.io/age-of-joy) (you can download release candidates from GitHub too, but they are not stable).
 * Backup the previous version (from the Quest to your PC) if you already install it.
-* Install the game using [Sidequest](https://sidequestvr.com/) (follow sidequest instructions)
+* Install the game using [Sidequest](https://sidequestvr.com/) (follow sidequest instructions): [Instructions](https://learn.adafruit.com/sideloading-on-oculus-quest/install-and-use-sidequest)
 ## I install it but I only see black ugly cabinets! what is wrong?
 Nothing, that's how AGE should look when you install it. It is necessary to upload cabinets to deploy in the rooms. And you also need ROMs if you want to play.
 ## I have problems when play, what can I do?
